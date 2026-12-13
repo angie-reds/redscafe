@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- EDIT HERE: Browser tab title -->
+    <title>~* Reds Café *~ | Retro Blog &amp; Podcast (Est. 2002)</title>
+    
+    <!-- Tailwind CSS for responsive utilities -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* =====================================================================
+           REDS CAFÉ (2002 EDITION) - COLOR PALETTE & RETRO TEXTURES
+           ===================================================================== */
+        :root {
+            --espresso: #2b1810;       /* Deep dark roast */
+            --roast: #4a2c1d;          /* Medium roast brown */
+            --red-velvet: #8b261d;     /* Reds Café signature terracotta/crimson */
+            --red-dark: #5e1711;       /* Deep burgundy accent */
+            --cinnamon: #d4a373;       /* Warm cinnamon tan */
+            --cream: #f5ebd6;          /* Steamed milk cream (main box) */
+            --parchment: #fbf6ec;      /* Light menu paper */
+            --almond: #e6d5b8;         /* Toasted almond secondary */
+            --sage: #5c6b53;           /* Vintage café sage green */
+        }
+
+        /* Classic 2002 tiled café tablecloth background */
+        body {
+            background-color: #cbb392;
+            background-image: 
+                linear-gradient(90deg, rgba(139, 38, 29, 0.12) 50%, transparent 50%),
+                linear-gradient(rgba(139, 38, 29, 0.12) 50%, transparent 50%);
+            background-size: 26px 26px;
+            font-family: Verdana, Tahoma, Geneva, sans-serif;
+            color: var(--espresso);
+            font-size: 13px;
+            line-height: 1.55;
+            margin: 0;
+            padding: 12px;
+        }
+
+        /* Early 2000s classic font stacks */
+        .font-serif-retro {
+            font-family: Georgia, "Times New Roman", serif;
+        }
+        .font-mono-retro {
+            font-family: "Courier New", Courier, monospace;
+        }
+
+        /* Centered fixed-width boxed container (780px classic 2002 layout) */
+        .retro-wrapper {
+            max-width: 780px;
+            margin: 0 auto;
+            background-color: var(--cream);
+            border: 3px double var(--espresso);
+            box-shadow: 6px 6px 0px rgba(43, 24, 16, 0.4);
+        }
+
+        /* Inner panels with 3D bevels */
+        .retro-box {
+            background-color: var(--parchment);
+            border: 1px solid var(--roast);
+            box-shadow: inset 1px 1px 0px #ffffff, 2px 2px 0px rgba(74, 44, 29, 0.2);
+            margin-bottom: 14px;
+        }
+
+        .retro-box-header {
+            background: linear-gradient(180deg, var(--red-velvet) 0%, var(--red-dark) 100%);
+            color: var(--cream);
+            padding: 4px 8px;
+            font-weight: bold;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--espresso);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .retro-box-header.espresso-bar {
+            background: linear-gradient(180deg, var(--roast) 0%, var(--espresso) 100%);
+        }
+
+        /* Windows 98 / XP / Web 1.0 tactile buttons */
+        .retro-btn {
+            background-color: var(--almond);
+            color: var(--espresso);
+            border-top: 2px solid #fffaf0;
+            border-left: 2px solid #fffaf0;
+            border-right: 2px solid var(--roast);
+            border-bottom: 2px solid var(--roast);
+            padding: 4px 10px;
+            font-family: Verdana, sans-serif;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            text-decoration: none;
+            user-select: none;
+        }
+
+        .retro-btn:hover {
+            background-color: #efe1c6;
+            color: #000000;
+        }
+
+        .retro-btn:active, .retro-btn.active-tab {
+            background-color: var(--red-velvet);
+            color: #ffffff;
+            border-top: 2px solid var(--espresso);
+            border-left: 2px solid var(--espresso);
+            border-right: 2px solid #fffaf0;
+            border-bottom: 2px solid #fffaf0;
+        }
+
+        /* Classic underlined hyperlinks */
+        .retro-link {
+            color: var(--red-velvet);
+            text-decoration: underline;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .retro-link:hover {
+            color: #ffffff;
+            background-color: var(--red-velvet);
+            text-decoration: none;
+        }
+
+        /* Blinking status indicator */
+        @keyframes blink-status {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0.25; }
+        }
+        .blink-dot {
+            animation: blink-status 1.4s infinite;
+        }
+
+        /* Digital LED hit counter */
+        .hit-counter {
+            background-color: #160c08;
+            color: #ff9e44;
+            font-family: "Courier New", monospace;
+            font-weight: bold;
+            letter-spacing: 3px;
+            padding: 3px 8px;
+            border: 2px inset var(--roast);
+            display: inline-block;
+            font-size: 13px;
+        }
+
+        /* Authentic 88x31 px web badges */
+        .badge-88x31 {
+            width: 88px;
+            height: 31px;
+            border: 1px solid #000;
+            font-family: "Courier New", monospace;
+            font-size: 9px;
+            line-height: 1.05;
+            font-weight: bold;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            user-select: none;
+            box-shadow: inset 1px 1px 0 rgba(255,255,255,0.4);
+        }
+
+        /* Dashed receipt divider */
+        .receipt-divider {
+            border: 0;
+            border-top: 1px dashed var(--cinnamon);
+            margin: 12px 0;
+        }
+
+        /* Retro form fields */
+        .retro-input {
+            background-color: #ffffff;
+            border: 2px inset var(--almond);
+            padding: 5px 7px;
+            font-family: Verdana, sans-serif;
+            font-size: 12px;
+            color: var(--espresso);
+            width: 100%;
+        }
+        .retro-input:focus {
+            outline: none;
+            background-color: #fffdf7;
+            border-color: var(--red-velvet);
+        }
+
+        /* =====================================================================
+           WINAMP / MINI-JUKEBOX AUDIO PLAYER STYLING
+           ===================================================================== */
+        .winamp-chassis {
+            background-color: #2b1810;
+            border: 3px outset #6d432e;
+            padding: 8px;
+            color: #f5ebd6;
+            font-family: "Courier New", monospace;
+        }
+        .winamp-lcd {
+            background-color: #120a06;
+            border: 2px inset #4a2c1d;
+            padding: 8px;
+            color: #76ff03;
+            text-shadow: 0 0 4px rgba(118, 255, 3, 0.4);
+        }
+        .winamp-progress-container {
+            width: 100%;
+            height: 12px;
+            background-color: #1a0f0a;
+            border: 1px inset #5c3a21;
+            cursor: pointer;
+            position: relative;
+        }
+        .winamp-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #8b261d, #ff9e44);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         MAIN CENTERED WEBSITE WRAPPER (780PX)
+         ===================================================================== -->
+    <div class="retro-wrapper">
+
+        <!-- 1. TOP STATUS BAR -->
+        <div class="bg-[#2b1810] text-[#f5ebd6] px-3 py-1 text-[11px] flex flex-wrap justify-between items-center gap-2 border-b border-[#8b261d]">
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#76ff03] blink-dot border border-black"></span>
+                <span><strong>NOW BREWING:</strong> House Red Roast • Welcome to Reds Café!</span>
+            </div>
+            <div class="font-mono-retro text-[11px] text-[#d4a373]" id="retro-clock">
+                Loading clock...
+            </div>
+        </div>
+
+        <!-- 2. CAFÉ HEADER BANNER -->
+        <header class="p-4 sm:p-5 bg-gradient-to-b from-[#e6d5b8] to-[#f5ebd6] border-b-2 border-[#2b1810]">
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+                
+                <!-- Café Title & Tagline -->
+                <div class="text-center sm:text-left">
+                    <div class="text-[11px] font-mono-retro uppercase tracking-widest text-[#8b261d] font-bold mb-1">
+                        ★ Est. 2002 • Indie Blog, Vinyl &amp; Podcast Lounge ★
+                    </div>
+                    <h1 class="font-serif-retro text-3xl sm:text-4xl font-bold text-[#2b1810] tracking-tight drop-shadow-[1px_1px_0px_#ffffff]">
+                        ~* Reds Café *~
+                    </h1>
+                    <!-- EDIT HERE: Your personal subtitle -->
+                    <p class="text-xs italic text-[#4a2c1d] mt-1">
+                        "Pull up a chair, grab a warm mug, and tune into the broadcast."
+                    </p>
+                </div>
+
+                <!-- Retro ASCII Steaming Mug Art -->
+                <div class="bg-[#fbf6ec] border border-[#8b261d] px-3 py-1.5 shadow-inner text-center">
+                    <pre class="font-mono-retro text-[10px] leading-[1.15] text-[#2b1810] select-none" aria-hidden="true">
+    (  )   (   )  )
+     ) (   )  (  (
+     ( )  (    ) )
+   _________________
+  <_________________> ___
+  |                 |/ _ \
+  |    REDS CAFÉ    | | | |
+  |   EST.  2002    | |_| |
+  \_________________/ \___/
+                    </pre>
+                </div>
+            </div>
+
+            <!-- Classic 2002 Scrolling Marquee -->
+            <div class="mt-3 bg-[#8b261d] text-[#f5ebd6] border border-[#2b1810] px-2 py-1 text-[11px] font-mono-retro overflow-hidden">
+                <marquee behavior="scroll" direction="left" scrollamount="4">
+                    ☕ Welcome to Reds Café! • Check out the Podcast / Audio lounge for new episodes • Hosted on GitHub Pages • Don't forget to sign the Guestbook in Contact! ☕
+                </marquee>
+            </div>
+        </header>
+
+        <!-- 3. MAIN NAVIGATION BAR (BLOG, PODCAST / AUDIO, ABOUT, CONTACT) -->
+        <nav class="bg-[#e6d5b8] px-3 py-2 border-b-2 border-[#2b1810] flex flex-wrap justify-between items-center gap-2" aria-label="Main Navigation">
+            <div class="flex flex-wrap gap-1.5">
+                <button onclick="switchSection('blog')" id="nav-blog" class="retro-btn active-tab">
+                    <span>📖</span> <span>Blog</span>
+                </button>
+                <button onclick="switchSection('podcast')" id="nav-podcast" class="retro-btn">
+                    <span>🎙️</span> <span>Podcast / Audio</span>
+                </button>
+                <button onclick="switchSection('about')" id="nav-about" class="retro-btn">
+                    <span>☕</span> <span>About</span>
+                </button>
+                <button onclick="switchSection('contact')" id="nav-contact" class="retro-btn">
+                    <span>✉️</span> <span>Contact</span>
+                </button>
+            </div>
+
+            <div class="text-[11px] text-[#4a2c1d] font-mono-retro hidden sm:block">
+                Path: <span id="breadcrumb-path" class="font-bold text-[#8b261d]">C:\REDSCAFE\BLOG.HTM</span>
+            </div>
+        </nav>
+
+        <!-- 4. MAIN TWO-COLUMN BODY (CONTENT + SIDEBAR) -->
+        <div class="p-3 sm:p-4 grid grid-cols-1 md:grid-cols-12 gap-4">
+
+            <!-- ===============================================================
+                 LEFT / MAIN COLUMN (8 columns on desktop)
+                 =============================================================== -->
+            <main class="md:col-span-8">
+
+                <!-- ***********************************************************
+                     SECTION 1: BLOG (Empty container + Copy-Paste Post Template)
+                     *********************************************************** -->
+                <section id="section-blog" class="space-y-4">
+                    
+                    <div class="retro-box">
+                        <div class="retro-box-header">
+                            <span>📰 Café Bulletin Board — Journal Entries</span>
+                            <span>[BLOG.HTM]</span>
+                        </div>
+                        <div class="p-3 bg-[#fbf6ec] text-xs text-[#4a2c1d]">
+                            Welcome to the journal! All pre-written posts have been cleared out. Copy and paste the template card below inside <code class="bg-[#e6d5b8] px-1">index.html</code> whenever you want to publish a new entry.
+                        </div>
+                    </div>
+
+                    <!-- =======================================================
+                         BLOG POSTS CONTAINER
+                         To add a new post: copy the <article> block below and
+                         paste it right under "ADD NEW POST HERE".
+                         ======================================================= -->
+                    <div id="blog-posts-container" class="space-y-4">
+                        
+                        <!-- ADD NEW POST HERE -->
+
+                        <!-- BLANK / TEMPLATE POST CARD (Ready to copy-paste & edit) -->
+                        <article class="retro-box">
+                            <div class="retro-box-header espresso-bar">
+                                <span>📌 POST #001 — [Your Post Title Here]</span>
+                                <span class="font-mono-retro text-[10px]">MM/DD/2002 • 12:00 PM</span>
+                            </div>
+                            <div class="p-3.5">
+                                <!-- Classic 2002 LiveJournal / Indie Blog mood header -->
+                                <div class="bg-[#f5ebd6] border border-dashed border-[#8b261d] p-2 mb-3 text-[11px] grid grid-cols-1 sm:grid-cols-2 gap-1">
+                                    <div><strong>☕ Drinking:</strong> [e.g., Red Eye Espresso]</div>
+                                    <div><strong>😊 Mood:</strong> [e.g., Cozy &amp; Focused]</div>
+                                    <div><strong>🎵 Listening to:</strong> [e.g., Late Night Jazz]</div>
+                                    <div><strong>🏷️ Category:</strong> <span class="underline">[General]</span></div>
+                                </div>
+
+                                <h2 class="font-serif-retro text-lg font-bold text-[#2b1810] mb-2">
+                                    [Entry Headline Goes Here]
+                                </h2>
+                                
+                                <div class="space-y-2.5 text-[#2b1810]">
+                                    <p>
+                                        This is your clean template card. Replace this placeholder text with your own thoughts, essays, coffee reviews, or life updates.
+                                    </p>
+                                    <p>
+                                        Duplicate this entire <code class="bg-[#e6d5b8] px-1">&lt;article class="retro-box"&gt;</code> block to add more posts to your feed!
+                                    </p>
+                                </div>
+
+                                <hr class="receipt-divider">
+                                <div class="flex justify-between items-center text-[11px] text-[#8b261d]">
+                                    <span>★ Reds Café Archive</span>
+                                    <span class="italic">Written at Booth #1</span>
+                                </div>
+                            </div>
+                        </article>
+
+                    </div>
+                </section>
+
+
+                <!-- ***********************************************************
+                     SECTION 2: PODCAST / AUDIO LOUNGE (Winamp HTML5 Player)
+                     *********************************************************** -->
+                <section id="section-podcast" class="hidden space-y-4">
+                    
+                    <div class="retro-box">
+                        <div class="retro-box-header">
+                            <span>🎙️ Reds Café Radio — Podcast &amp; Audio Lounge</span>
+                            <span>[WINAMP v2.81]</span>
+                        </div>
+                        <div class="p-3.5 space-y-3">
+                            <p class="text-xs text-[#2b1810]">
+                                Tune in to the official <strong>Reds Café Podcast</strong>! Select an episode from the playlist below or use the retro deck controls to listen.
+                            </p>
+
+                            <!-- CUSTOM 2002 WINAMP-STYLE HTML5 AUDIO DECK -->
+                            <div class="winamp-chassis">
+                                <div class="flex justify-between items-center text-[10px] text-[#d4a373] border-b border-[#4a2c1d] pb-1 mb-2">
+                                    <span>REDS_CAFE_AUDIO_DECK.EXE</span>
+                                    <span>STEREO • 128 KBPS • 44.1 KHZ</span>
+                                </div>
+
+                                <!-- Digital LCD Readout -->
+                                <div class="winamp-lcd mb-2.5">
+                                    <div class="flex justify-between items-center mb-1">
+                                        <span id="player-status" class="text-[10px] uppercase bg-[#8b261d] text-white px-1.5 py-0.5">STOPPED</span>
+                                        <span id="player-time" class="text-sm font-bold tracking-wider">00:00 / 00:00</span>
+                                    </div>
+                                    <div id="player-title" class="text-xs font-bold truncate text-[#ff9e44]">
+                                        Select an episode from the playlist below...
+                                    </div>
+                                </div>
+
+                                <!-- Seek / Progress Bar -->
+                                <div class="mb-2.5">
+                                    <div class="winamp-progress-container" id="progress-container" onclick="seekAudio(event)" title="Click to seek">
+                                        <div class="winamp-progress-bar" id="progress-bar"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Deck Transport Buttons & Volume -->
+                                <div class="flex flex-wrap justify-between items-center gap-2">
+                                    <div class="flex gap-1">
+                                        <button onclick="prevTrack()" class="retro-btn text-[10px] px-2 py-1" title="Previous Track">⏮ Prev</button>
+                                        <button onclick="togglePlayPause()" id="play-pause-btn" class="retro-btn text-[10px] px-3 py-1" title="Play / Pause">▶ Play</button>
+                                        <button onclick="stopAudio()" class="retro-btn text-[10px] px-2 py-1" title="Stop">⏹ Stop</button>
+                                        <button onclick="nextTrack()" class="retro-btn text-[10px] px-2 py-1" title="Next Track">⏭ Next</button>
+                                    </div>
+
+                                    <div class="flex items-center gap-1.5 text-[10px]">
+                                        <label for="volume-slider">VOL:</label>
+                                        <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.85" oninput="setVolume(this.value)" class="w-20 accent-[#8b261d] cursor-pointer">
+                                    </div>
+                                </div>
+
+                                <!-- Hidden Native HTML5 Audio Element -->
+                                <audio id="cafe-audio-element" preload="metadata"></audio>
+                            </div>
+
+                            <!-- =======================================================
+                                 PODCAST EPISODE PLAYLIST & SHOW NOTES
+                                 HOW TO HOST YOUR PODCAST AUDIO ON GITHUB PAGES:
+                                 1. Create a folder named `audio` in your GitHub repo.
+                                 2. Upload your `.mp3` or `.ogg` files (e.g., `ep01.mp3`).
+                                 3. Update the `audioSrc` path in the JavaScript playlist
+                                    at the bottom of this file (e.g., `audio/ep01.mp3`),
+                                    OR paste a direct link from Archive.org / Dropbox!
+                                 ======================================================= -->
+                            <div class="bg-[#f5ebd6] border border-[#4a2c1d] p-2.5">
+                                <div class="text-[11px] font-bold uppercase text-[#8b261d] mb-2 border-b border-dashed border-[#8b261d] pb-1">
+                                    📼 Episode Playlist (Click to load into deck)
+                                </div>
+                                <ul id="podcast-playlist" class="space-y-1.5 text-xs">
+                                    <!-- Populated dynamically from the JavaScript episodes array -->
+                                </ul>
+                            </div>
+
+                            <!-- Show Notes Box -->
+                            <div class="bg-[#fbf6ec] border border-dashed border-[#4a2c1d] p-3 text-xs">
+                                <div class="font-bold text-[#2b1810] mb-1">📝 Selected Episode Notes:</div>
+                                <p id="episode-notes" class="text-[#4a2c1d]">
+                                    Click any episode above to view its show notes and start listening.
+                                </p>
+                            </div>
+
+                            <!-- Optional External Embed Placeholder (Spotify / SoundCloud / Archive.org) -->
+                            <!-- 
+                            <div class="retro-box mt-3">
+                                <div class="retro-box-header espresso-bar"><span>External Player Embed</span></div>
+                                <div class="p-2">
+                                    PASTE YOUR SOUNDCLOUD / SPOTIFY / ARCHIVE.ORG IFRAME EMBED CODE HERE
+                                </div>
+                            </div>
+                            -->
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- ***********************************************************
+                     SECTION 3: ABOUT THE BARISTA / HOST
+                     *********************************************************** -->
+                <section id="section-about" class="hidden space-y-4">
+                    <div class="retro-box">
+                        <div class="retro-box-header">
+                            <span>🪪 About the Barista &amp; Host</span>
+                            <span>[ABOUT.HTM]</span>
+                        </div>
+                        <div class="p-4">
+                            <div class="flex flex-col sm:flex-row gap-4 items-center sm:items-start">
+                                
+                                <!-- Pixel Avatar Frame (Replace SVG with <img src="avatar.png"> if desired) -->
+                                <div class="shrink-0 bg-[#e6d5b8] p-2 border-2 border-[#2b1810] text-center shadow">
+                                    <svg width="96" height="96" viewBox="0 0 16 16" class="mx-auto bg-[#f5ebd6] border border-[#8b261d]" shape-rendering="crispEdges">
+                                        <rect width="16" height="16" fill="#f5ebd6"/>
+                                        <!-- Hair -->
+                                        <rect x="4" y="2" width="8" height="3" fill="#2b1810"/>
+                                        <rect x="3" y="3" width="2" height="5" fill="#2b1810"/>
+                                        <rect x="11" y="3" width="2" height="5" fill="#2b1810"/>
+                                        <!-- Face -->
+                                        <rect x="5" y="4" width="6" height="6" fill="#f2cbb0"/>
+                                        <!-- Glasses -->
+                                        <rect x="5" y="6" width="2" height="2" fill="#160c08"/>
+                                        <rect x="9" y="6" width="2" height="2" fill="#160c08"/>
+                                        <rect x="7" y="6" width="2" height="1" fill="#4a2c1d"/>
+                                        <!-- Smile -->
+                                        <rect x="7" y="8" width="2" height="1" fill="#8b261d"/>
+                                        <!-- Signature Red Café Apron -->
+                                        <rect x="4" y="10" width="8" height="6" fill="#8b261d"/>
+                                        <rect x="6" y="10" width="4" height="2" fill="#fbf6ec"/>
+                                        <!-- Mug -->
+                                        <rect x="11" y="11" width="3" height="3" fill="#ffffff"/>
+                                        <rect x="12" y="9" width="1" height="2" fill="#d4a373"/>
+                                    </svg>
+                                    <!-- EDIT HERE: Your handle -->
+                                    <div class="mt-1.5 font-mono-retro text-[10px] font-bold text-[#8b261d]">
+                                        @redscafe_host
+                                    </div>
+                                </div>
+
+                                <!-- Host Bio Placeholder (EDIT HERE) -->
+                                <div class="space-y-2.5 text-[#2b1810]">
+                                    <h2 class="font-serif-retro text-xl font-bold text-[#2b1810]">
+                                        Welcome to Reds Café! ☕
+                                    </h2>
+                                    <p>
+                                        [Write your introduction here! Tell visitors who you are, what inspired you to build Reds Café, and what topics you cover on your blog and podcast.]
+                                    </p>
+                                    <p>
+                                        [Add a second paragraph about your hobbies, favorite coffee brewing methods, retro web nostalgia, or creative projects you're working on.]
+                                    </p>
+                                </div>
+                            </div>
+
+                            <hr class="receipt-divider">
+
+                            <!-- Classic 2002 Profile Specs Table -->
+                            <h3 class="font-bold text-xs uppercase tracking-wider text-[#8b261d] mb-2">
+                                📋 Barista Profile &amp; House Favorites
+                            </h3>
+                            <table class="w-full border-collapse border border-[#4a2c1d] text-xs">
+                                <tbody>
+                                    <tr class="bg-[#f5ebd6]">
+                                        <td class="border border-[#4a2c1d] p-1.5 font-bold w-1/3">☕ Go-To Brew:</td>
+                                        <td class="border border-[#4a2c1d] p-1.5">[e.g., Double Espresso / Cinnamon Pour-Over]</td>
+                                    </tr>
+                                    <tr class="bg-[#fbf6ec]">
+                                        <td class="border border-[#4a2c1d] p-1.5 font-bold">🎙️ Podcast Gear:</td>
+                                        <td class="border border-[#4a2c1d] p-1.5">[e.g., Dynamic Mic + Late Night Thoughts]</td>
+                                    </tr>
+                                    <tr class="bg-[#f5ebd6]">
+                                        <td class="border border-[#4a2c1d] p-1.5 font-bold">💻 Built With:</td>
+                                        <td class="border border-[#4a2c1d] p-1.5">Hand-coded HTML, CSS &amp; GitHub Pages</td>
+                                    </tr>
+                                    <tr class="bg-[#fbf6ec]">
+                                        <td class="border border-[#4a2c1d] p-1.5 font-bold">🔗 Cool Links:</td>
+                                        <td class="border border-[#4a2c1d] p-1.5">
+                                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="retro-link">GitHub</a> • 
+                                            <a href="#podcast" onclick="switchSection('podcast')" class="retro-link">Podcast Feed</a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- ***********************************************************
+                     SECTION 4: CONTACT & GUESTBOOK
+                     *********************************************************** -->
+                <section id="section-contact" class="hidden space-y-4">
+                    
+                    <!-- Direct Contact & Social Links -->
+                    <div class="retro-box">
+                        <div class="retro-box-header">
+                            <span>📬 Reach the Counter — Contact &amp; Links</span>
+                            <span>[CONTACT.HTM]</span>
+                        </div>
+                        <div class="p-4 space-y-3">
+                            <p class="text-xs">
+                                Have a question about a podcast episode, want to recommend a roast, or just want to say hello? Drop a line using any of the channels below:
+                            </p>
+
+                            <!-- EDIT HERE: Replace with your real email and profile URLs -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                                <div class="bg-[#f5ebd6] border border-[#4a2c1d] p-2.5 flex items-center gap-2.5">
+                                    <span class="text-lg">📧</span>
+                                    <div>
+                                        <div class="font-bold text-[#2b1810]">Direct E-Mail</div>
+                                        <a href="mailto:hello@redscafe.example.com" class="retro-link">hello@redscafe.example.com</a>
+                                    </div>
+                                </div>
+
+                                <div class="bg-[#f5ebd6] border border-[#4a2c1d] p-2.5 flex items-center gap-2.5">
+                                    <span class="text-lg">🐙</span>
+                                    <div>
+                                        <div class="font-bold text-[#2b1810]">GitHub Profile</div>
+                                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="retro-link">github.com/yourusername</a>
+                                    </div>
+                                </div>
+
+                                <div class="bg-[#f5ebd6] border border-[#4a2c1d] p-2.5 flex items-center gap-2.5">
+                                    <span class="text-lg">📡</span>
+                                    <div>
+                                        <div class="font-bold text-[#2b1810]">Podcast RSS / Feed</div>
+                                        <a href="#podcast" onclick="switchSection('podcast')" class="retro-link">Listen in Audio Lounge</a>
+                                    </div>
+                                </div>
+
+                                <div class="bg-[#f5ebd6] border border-[#4a2c1d] p-2.5 flex items-center gap-2.5">
+                                    <span class="text-lg">💬</span>
+                                    <div>
+                                        <div class="font-bold text-[#2b1810]">ICQ / AIM (2002)</div>
+                                        <span class="font-mono-retro text-[11px]">ScreenName: RedsCafe2002</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Static HTML Contact Form (Ready for Formspree or mailto) -->
+                    <div class="retro-box">
+                        <div class="retro-box-header espresso-bar">
+                            <span>✉️ Send a Postcard to Reds Café</span>
+                            <span>[FORM]</span>
+                        </div>
+                        <div class="p-4">
+                            <!-- =======================================================
+                                 HOW TO MAKE THIS STATIC FORM WORK ON GITHUB PAGES:
+                                 Option A (Recommended): Sign up free at formspree.io,
+                                 create a form, and replace the `action` URL below with
+                                 your Formspree endpoint (e.g. https://formspree.io/f/xyz).
+                                 Option B: Keep `mailto:your@email.com` to open the
+                                 visitor's default email app.
+                                 ======================================================= -->
+                            <form action="mailto:hello@redscafe.example.com" method="POST" enctype="text/plain" class="space-y-2.5 bg-[#f5ebd6] p-3 border border-dashed border-[#8b261d]">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                    <div>
+                                        <label for="contact-name" class="block text-[11px] font-bold mb-1">Your Name / Handle *</label>
+                                        <input type="text" id="contact-name" name="name" required placeholder="e.g., CoffeeLover02" class="retro-input">
+                                    </div>
+                                    <div>
+                                        <label for="contact-email" class="block text-[11px] font-bold mb-1">Your Email *</label>
+                                        <input type="email" id="contact-email" name="email" required placeholder="you@example.com" class="retro-input">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="contact-subject" class="block text-[11px] font-bold mb-1">Topic</label>
+                                    <select id="contact-subject" name="subject" class="retro-input">
+                                        <option value="General Hello">☕ Just saying hello!</option>
+                                        <option value="Podcast Feedback">🎙️ Podcast episode feedback</option>
+                                        <option value="Guest Appearance">🤝 Guest / Collaboration inquiry</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="contact-message" class="block text-[11px] font-bold mb-1">Message *</label>
+                                    <textarea id="contact-message" name="message" rows="3" required placeholder="Write your message here..." class="retro-input"></textarea>
+                                </div>
+                                <div class="flex justify-between items-center pt-1">
+                                    <span class="text-[10px] text-[#4a2c1d]">* Ready for Formspree or mailto</span>
+                                    <button type="submit" class="retro-btn">
+                                        📨 Send Message
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+
+
+            <!-- ===============================================================
+                 RIGHT SIDEBAR (4 columns on desktop)
+                 =============================================================== -->
+            <aside class="md:col-span-4 space-y-3">
+
+                <!-- Widget 1: Now Brewing / Daily Special -->
+                <div class="retro-box">
+                    <div class="retro-box-header">
+                        <span>☕ Now Brewing</span>
+                    </div>
+                    <div class="p-3 text-center bg-[#fbf6ec]">
+                        <div id="brew-icon" class="text-2xl mb-1">🫖</div>
+                        <div id="brew-name" class="font-serif-retro font-bold text-sm text-[#8b261d]">
+                            Reds Signature House Roast
+                        </div>
+                        <p id="brew-desc" class="text-[11px] text-[#4a2c1d] mt-1">
+                            Rich dark chocolate notes with a warm cinnamon finish.
+                        </p>
+                        <button onclick="cycleBrew()" class="retro-btn mt-2 text-[10px]">
+                            🔄 Pour Another Cup
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Widget 2: Quick Podcast Shortcut -->
+                <div class="retro-box">
+                    <div class="retro-box-header espresso-bar">
+                        <span>🎙️ On Air Now</span>
+                    </div>
+                    <div class="p-2.5 bg-[#2b1810] text-[#f5ebd6] font-mono-retro text-[11px] space-y-2">
+                        <div class="border border-[#8b261d] bg-[#160c08] p-1.5">
+                            <div class="text-[10px] text-[#ff9e44]">REDS CAFÉ PODCAST:</div>
+                            <div class="truncate text-[#76ff03]">Episode 01 — Welcome!</div>
+                        </div>
+                        <button onclick="switchSection('podcast')" class="retro-btn w-full justify-center text-[10px]">
+                            🎧 Open Audio Lounge
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Widget 3: Retro Visitor Hit Counter -->
+                <div class="retro-box">
+                    <div class="retro-box-header">
+                        <span>📊 Guest Counter</span>
+                    </div>
+                    <div class="p-3 text-center space-y-1.5">
+                        <div class="text-[11px] font-bold">You are visitor #:</div>
+                        <div class="hit-counter" id="visitor-counter">002002</div>
+                        <div class="text-[10px] text-[#4a2c1d]">
+                            Status: <strong>1 guest</strong> at the counter
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Widget 4: Classic 88x31 Web Badges -->
+                <div class="retro-box">
+                    <div class="retro-box-header">
+                        <span>🏷️ 88x31 Web Badges</span>
+                    </div>
+                    <div class="p-2.5 flex flex-wrap justify-center gap-1.5 bg-[#f5ebd6]">
+                        <div class="badge-88x31 bg-[#8b261d] text-[#f5ebd6]">
+                            <span>REDS CAFÉ</span>
+                            <span class="text-[#ff9e44]">EST. 2002</span>
+                        </div>
+                        <div class="badge-88x31 bg-[#2b1810] text-white">
+                            <span>HOSTED ON</span>
+                            <span>GITHUB PAGES</span>
+                        </div>
+                        <div class="badge-88x31 bg-[#e6d5b8] text-[#2b1810]">
+                            <span>HTML5</span>
+                            <span>PODCAST READY</span>
+                        </div>
+                        <div class="badge-88x31 bg-[#5c6b53] text-[#fffaf0]">
+                            <span>BEST VIEWED</span>
+                            <span>800x600 PX</span>
+                        </div>
+                    </div>
+                </div>
+
+            </aside>
+        </div>
+
+        <!-- 5. FOOTER -->
+        <footer class="bg-[#2b1810] text-[#e6d5b8] p-3 text-center text-[11px] border-t-2 border-[#8b261d] space-y-1">
+            <div>
+                © 2002 - <span id="current-year">2026</span> <strong>~* Reds Café *~</strong> • Hand-crafted for GitHub Pages.
+            </div>
+            <div class="text-[10px] text-[#d4a373]">
+                [ <a onclick="switchSection('blog')" class="underline cursor-pointer hover:text-white">Blog</a> | 
+                <a onclick="switchSection('podcast')" class="underline cursor-pointer hover:text-white">Podcast</a> | 
+                <a onclick="switchSection('about')" class="underline cursor-pointer hover:text-white">About</a> | 
+                <a onclick="switchSection('contact')" class="underline cursor-pointer hover:text-white">Contact</a> ] 
+                — No tracking cookies were harmed in the brewing of this site.
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- =====================================================================
+         VANILLA JAVASCRIPT (NAVIGATION, PODCAST DECK, CLOCK & COUNTER)
+         ===================================================================== -->
+    <script>
+        // =====================================================================
+        // 1. PODCAST EPISODE PLAYLIST CONFIGURATION
+        // EDIT HERE: Replace `audioSrc` with your `.mp3` or `.ogg` file paths
+        // (e.g., 'audio/episode-01.mp3' inside your GitHub repository) or
+        // direct external audio links (like Archive.org).
+        // =====================================================================
+        const podcastEpisodes = [
+            {
+                number: "EP. 01",
+                title: "Welcome to Reds Café (Pilot Broadcast)",
+                duration: "00:15",
+                // Example placeholder path: upload 'ep01.mp3' into an 'audio/' folder on GitHub
+                audioSrc: "", 
+                notes: "In this inaugural episode, we fire up the espresso machine, talk about why we love the early 2000s indie web, and share what's coming up on the show. (Tip: Link your .mp3 file in the podcastEpisodes array inside index.html!)"
+            },
+            {
+                number: "EP. 02",
+                title: "Late Night Vinyl & Pour-Over Rituals",
+                duration: "00:30",
+                audioSrc: "",
+                notes: "A cozy chat recorded after hours at Reds Café. Replace this entry with your second podcast episode title, file path, and show notes."
+            }
+        ];
+
+        // 2. TAB / SECTION SWITCHING (BLOG, PODCAST, ABOUT, CONTACT)
+        function switchSection(sectionName) {
+            const validSections = ['blog', 'podcast', 'about', 'contact'];
+            if (!validSections.includes(sectionName)) {
+                sectionName = 'blog';
+            }
+
+            validSections.forEach(sec => {
+                const sectionEl = document.getElementById('section-' + sec);
+                const navBtn = document.getElementById('nav-' + sec);
+                if (sectionEl) sectionEl.classList.add('hidden');
+                if (navBtn) navBtn.classList.remove('active-tab');
+            });
+
+            const activeSection = document.getElementById('section-' + sectionName);
+            const activeBtn = document.getElementById('nav-' + sectionName);
+            if (activeSection) activeSection.classList.remove('hidden');
+            if (activeBtn) activeBtn.classList.add('active-tab');
+
+            const breadcrumb = document.getElementById('breadcrumb-path');
+            if (breadcrumb) {
+                breadcrumb.textContent = `C:\\REDSCAFE\\${sectionName.toUpperCase()}.HTM`;
+            }
+
+            if (history.replaceState) {
+                history.replaceState(null, null, '#' + sectionName);
+            }
+        }
+
+        // 3. RETRO CLOCK & STARTUP INITIALIZATION
+        function updateClock() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric' });
+            const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            const clockEl = document.getElementById('retro-clock');
+            if (clockEl) {
+                clockEl.textContent = `📅 ${dateStr} | ⏰ ${timeStr}`;
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const hash = window.location.hash.replace('#', '');
+            if (hash) {
+                switchSection(hash);
+            }
+            initVisitorCounter();
+            renderPlaylist();
+            if (podcastEpisodes.length > 0) {
+                loadEpisode(0, false);
+            }
+            updateClock();
+            setInterval(updateClock, 1000);
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+        });
+
+        // 4. SIDEBAR "NOW BREWING" CYCLER
+        const brews = [
+            { icon: '🫖', name: 'Reds Signature House Roast', desc: 'Rich dark chocolate notes with a warm cinnamon finish.' },
+            { icon: '☕', name: 'Velvet Red Eye Espresso', desc: 'A double shot of espresso dropped into freshly brewed drip coffee.' },
+            { icon: '🥛', name: 'Spiced Chai & Oat Latte', desc: 'Steamed milk infused with cardamom, clove, and vanilla.' },
+            { icon: '🥐', name: 'Warm Almond Croissant', desc: 'Fresh out of the oven—best paired with a new podcast episode.' }
+        ];
+        let brewIndex = 0;
+
+        function cycleBrew() {
+            brewIndex = (brewIndex + 1) % brews.length;
+            const current = brews[brewIndex];
+            document.getElementById('brew-icon').textContent = current.icon;
+            document.getElementById('brew-name').textContent = current.name;
+            document.getElementById('brew-desc').textContent = current.desc;
+        }
+
+        // 5. VISITOR HIT COUNTER (Saved in browser localStorage)
+        function initVisitorCounter() {
+            let count = parseInt(localStorage.getItem('redscafe_visits') || '2002', 10);
+            count += 1;
+            localStorage.setItem('redscafe_visits', count.toString());
+            const counterEl = document.getElementById('visitor-counter');
+            if (counterEl) {
+                counterEl.textContent = count.toString().padStart(6, '0');
+            }
+        }
+
+        // =====================================================================
+        // 6. WINAMP-STYLE HTML5 AUDIO DECK LOGIC
+        // =====================================================================
+        const audioEl = document.getElementById('cafe-audio-element');
+        let currentTrackIndex = 0;
+
+        function renderPlaylist() {
+            const listEl = document.getElementById('podcast-playlist');
+            if (!listEl) return;
+
+            listEl.innerHTML = podcastEpisodes.map((ep, idx) => `
+                <li onclick="loadEpisode(${idx}, true)" 
+                    id="playlist-item-${idx}"
+                    class="p-2 border border-[#d4a373] bg-[#fbf6ec] hover:bg-[#e6d5b8] cursor-pointer flex justify-between items-center gap-2">
+                    <div>
+                        <span class="font-mono-retro font-bold text-[#8b261d]">[${ep.number}]</span>
+                        <span class="font-bold text-[#2b1810]">${ep.title}</span>
+                    </div>
+                    <span class="font-mono-retro text-[10px] bg-[#2b1810] text-[#f5ebd6] px-1.5 py-0.5 shrink-0">
+                        ${ep.audioSrc ? '▶ MP3' : 'NO FILE'}
+                    </span>
+                </li>
+            `).join('');
+        }
+
+        function loadEpisode(index, autoPlay = false) {
+            if (index < 0 || index >= podcastEpisodes.length) return;
+            currentTrackIndex = index;
+            const ep = podcastEpisodes[index];
+
+            // Highlight selected track in playlist
+            podcastEpisodes.forEach((_, i) => {
+                const item = document.getElementById(`playlist-item-${i}`);
+                if (item) {
+                    item.style.borderColor = (i === index) ? '#8b261d' : '#d4a373';
+                    item.style.backgroundColor = (i === index) ? '#efe1c6' : '#fbf6ec';
+                }
+            });
+
+            document.getElementById('player-title').textContent = `${ep.number}: ${ep.title}`;
+            document.getElementById('episode-notes').textContent = ep.notes;
+            document.getElementById('progress-bar').style.width = '0%';
+
+            if (ep.audioSrc) {
+                audioEl.src = ep.audioSrc;
+                document.getElementById('player-status').textContent = 'READY';
+                if (autoPlay) {
+                    audioEl.play().then(() => {
+                        document.getElementById('player-status').textContent = 'PLAYING';
+                        document.getElementById('play-pause-btn').textContent = '⏸ Pause';
+                    }).catch(() => {
+                        document.getElementById('player-status').textContent = 'CLICK PLAY';
+                    });
+                }
+            } else {
+                audioEl.removeAttribute('src');
+                audioEl.load();
+                document.getElementById('player-status').textContent = 'NO AUDIO URL';
+                document.getElementById('player-time').textContent = '00:00 / 00:00';
+                document.getElementById('play-pause-btn').textContent = '▶ Play';
+            }
+        }
+
+        function togglePlayPause() {
+            const ep = podcastEpisodes[currentTrackIndex];
+            if (!ep || !ep.audioSrc) {
+                document.getElementById('player-title').textContent = "Add your .mp3 path in podcastEpisodes[] first!";
+                return;
+            }
+            if (audioEl.paused) {
+                audioEl.play();
+                document.getElementById('player-status').textContent = 'PLAYING';
+                document.getElementById('play-pause-btn').textContent = '⏸ Pause';
+            } else {
+                audioEl.pause();
+                document.getElementById('player-status').textContent = 'PAUSED';
+                document.getElementById('play-pause-btn').textContent = '▶ Play';
+            }
+        }
+
+        function stopAudio() {
+            audioEl.pause();
+            audioEl.currentTime = 0;
+            document.getElementById('player-status').textContent = 'STOPPED';
+            document.getElementById('play-pause-btn').textContent = '▶ Play';
+            document.getElementById('progress-bar').style.width = '0%';
+        }
+
+        function prevTrack() {
+            const prev = (currentTrackIndex - 1 + podcastEpisodes.length) % podcastEpisodes.length;
+            loadEpisode(prev, true);
+        }
+
+        function nextTrack() {
+            const next = (currentTrackIndex + 1) % podcastEpisodes.length;
+            loadEpisode(next, true);
+        }
+
+        function setVolume(val) {
+            audioEl.volume = val;
+        }
+
+        function seekAudio(event) {
+            if (!audioEl.duration) return;
+            const rect = event.currentTarget.getBoundingClientRect();
+            const clickX = event.clientX - rect.left;
+            const ratio = Math.max(0, Math.min(1, clickX / rect.width));
+            audioEl.currentTime = ratio * audioEl.duration;
+        }
+
+        function formatSeconds(sec) {
+            if (isNaN(sec)) return '00:00';
+            const m = Math.floor(sec / 60).toString().padStart(2, '0');
+            const s = Math.floor(sec % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        audioEl.addEventListener('timeupdate', () => {
+            const current = formatSeconds(audioEl.currentTime);
+            const total = formatSeconds(audioEl.duration);
+            document.getElementById('player-time').textContent = `${current} / ${total}`;
+            if (audioEl.duration) {
+                const pct = (audioEl.currentTime / audioEl.duration) * 100;
+                document.getElementById('progress-bar').style.width = pct + '%';
+            }
+        });
+
+        audioEl.addEventListener('ended', () => {
+            document.getElementById('player-status').textContent = 'FINISHED';
+            document.getElementById('play-pause-btn').textContent = '▶ Play';
+        });
+    </script>
+</body>
+</html>
