@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - Reds Café</title>
+  <style>
+    :root {
+      --bg-outer: #2b1810;
+      --bg-paper: #f7efe2;
+      --bg-card: #fffaf0;
+      --accent-red: #8b261d;
+      --accent-gold: #c68b3b;
+      --text-dark: #2c1e16;
+      --border-brown: #5c3a21;
+    }
+
+    body {
+      background-color: var(--bg-outer);
+      background-image: radial-gradient(#3d2318 1px, transparent 1px);
+      background-size: 16px 16px;
+      color: var(--text-dark);
+      font-family: "Verdana", "Tahoma", sans-serif;
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px 10px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background-color: var(--bg-paper);
+      border: 3px double var(--border-brown);
+      box-shadow: 6px 6px 0px #160c07;
+    }
+
+    header {
+      background-color: var(--accent-red);
+      color: #fff8eb;
+      padding: 18px 24px;
+      border-bottom: 4px solid var(--accent-gold);
+      text-align: center;
+    }
+
+    header h1 {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: 28px;
+      margin: 0;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 0px #3a0d09;
+    }
+
+    header p {
+      margin: 4px 0 0;
+      font-size: 11px;
+      font-style: italic;
+      color: #f3d9b1;
+    }
+
+    nav {
+      background-color: #3d2318;
+      padding: 8px 16px;
+      text-align: center;
+      border-bottom: 2px solid var(--border-brown);
+    }
+
+    nav a {
+      color: #f7efe2;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 12px;
+      padding: 4px 12px;
+      margin: 0 4px;
+      border: 1px solid transparent;
+    }
+
+    nav a:hover, nav a.active {
+      background-color: var(--accent-red);
+      border: 1px dashed var(--accent-gold);
+      color: #ffffff;
+    }
+
+    main {
+      padding: 24px;
+    }
+
+    .about-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-brown);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-family: "Georgia", serif;
+      color: var(--accent-red);
+      font-size: 18px;
+      border-bottom: 1px dashed var(--border-brown);
+      padding-bottom: 6px;
+      margin-top: 0;
+    }
+
+    .profile-header {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .avatar-frame {
+      width: 120px;
+      height: 120px;
+      border: 2px solid var(--accent-red);
+      padding: 3px;
+      background: #fff;
+      text-align: center;
+      font-size: 11px;
+      color: #666;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 12px;
+    }
+
+    .specs-table td {
+      border: 1px solid #d4c2a8;
+      padding: 6px 10px;
+    }
+
+    .specs-table td:first-child {
+      background-color: #efe2ce;
+      font-weight: bold;
+      width: 32%;
+      color: var(--accent-red);
+    }
+
+    footer {
+      background-color: #3d2318;
+      color: #d4c2a8;
+      text-align: center;
+      padding: 12px;
+      font-size: 11px;
+      border-top: 2px solid var(--border-brown);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>☕ Reds Café</h1>
+      <p>Est. 2002 &bull; Warm coffee, late-night thoughts &amp; analog vibes</p>
+    </header>
+
+    <!-- BARRA DI NAVIGAZIONE MULTI-PAGINA -->
+    <nav>
+      <a href="index.html">[ Blog ]</a>
+      <a href="about.html" class="active">[ About ]</a>
+      <a href="index.html#podcast">[ Podcast / Audio ]</a>
+      <a href="index.html#contact">[ Contact ]</a>
+    </nav>
+
+    <main>
+      <div class="about-box">
+        <h2>~ Behind the Counter ~</h2>
+        <div class="profile-header">
+          <div class="avatar-frame">
+            <!-- Sostituisci con <img src="img/avatar.png" alt="Host"> quando carichi la foto -->
+            [ 120x120<br>Avatar ]
+          </div>
+          <div style="flex: 1; min-width: 220px;">
+            <p style="margin-top: 0;">
+              <strong>Welcome to Reds Café!</strong> Pull up a wooden chair, grab a steaming mug, and take a break from the modern web.
+            </p>
+            <p>
+              This space is my personal corner on the internet—built in the spirit of 2002 personal homepages, indie blogs, and late-night radio broadcasts.
+            </p>
+          </div>
+        </div>
+
+        <table class="specs-table">
+          <tr>
+            <td>Host / Barista:</td>
+            <td>Your Name Here</td>
+          </tr>
+          <tr>
+            <td>House Blend:</td>
+            <td>Dark Roast Espresso &amp; Cinnamon</td>
+          </tr>
+          <tr>
+            <td>Topics on the Menu:</td>
+            <td>Tech, Music, Retro Web, Daily Notes &amp; Podcast</td>
+          </tr>
+          <tr>
+            <td>Currently Listening:</td>
+            <td>Jazz Piano, Lo-Fi &amp; Indie Soundtracks</td>
+          </tr>
+        </table>
+      </div>
+    </main>
+
+    <footer>
+      Best viewed at 1024x768 &bull; Powered by HTML &amp; Caffeine &bull; &copy; Reds Café
+    </footer>
+  </div>
+</body>
+</html>
